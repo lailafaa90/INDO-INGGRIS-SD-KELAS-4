@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HoloQuiz SD Kelas 4 ✨</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js untuk efek suara ceria tanpa file eksternal -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Google Fonts: Fredoka (bulat & playful untuk anak SD) & Nunito (mudah dibaca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --holo-pink: #f472b6;
+      --holo-purple: #a855f7;
+      --holo-cyan: #67e8f9;
+      --holo-white: #ffffff;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(168, 85, 247, 0.30) 0%, transparent 48%),
+        radial-gradient(circle at 75% 85%, rgba(103, 232, 249, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 20% 88%, rgba(232, 121, 249, 0.28) 0%, transparent 48%),
+        linear-gradient(135deg, #fff5fb 0%, #f8f0ff 48%, #ffffff 100%);
+      color: #3b1d5a;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animated Holographic Mesh Blobs */
+    .holo-blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(60px);
+      opacity: 0.55;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatBlob 10s ease-in-out infinite alternate;
+    }
+    .holo-blob-1 {
+      width: 320px;
+      height: 320px;
+      background: linear-gradient(135deg, #fbcfe8, #d8b4fe);
+      top: -80px;
+      left: -60px;
+    }
+    .holo-blob-2 {
+      width: 340px;
+      height: 340px;
+      background: linear-gradient(135deg, #e9d5ff, #bae6fd, #f9a8d4);
+      bottom: -90px;
+      right: -70px;
+      animation-delay: 2.5s;
+    }
+    .holo-blob-3 {
+      width: 240px;
+      height: 240px;
+      background: linear-gradient(135deg, #fdf2f8, #f0abfc);
+      top: 45%;
+      left: 65%;
+      animation-delay: 4s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, -25px) scale(1.08); }
+    }
+
+    /* Holographic Glass Card */
+    .holo-card {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(253, 242, 248, 0.80) 45%,
+        rgba(243, 232, 255, 0.82) 100%
+      );
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 18px 40px -12px rgba(168, 85, 247, 0.22),
+        0 6px 18px -6px rgba(244, 114, 182, 0.2),
+        inset 0 1px 2px rgba(255, 255, 255, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle Iridescent Foil Rim */
+    .holo-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 2px;
+      background: linear-gradient(
+        125deg,
+        rgba(244, 114, 182, 0.65),
+        rgba(255, 255, 255, 0.9),
+        rgba(168, 85, 247, 0.65),
+        rgba(103, 232, 249, 0.55),
+        rgba(244, 114, 182, 0.65)
+      );
+      background-size: 250% 250%;
+      animation: holoShift 7s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes holoShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Holographic Primary Button */
+    .btn-holo {
+      background: linear-gradient(120deg, #f472b6, #c084fc, #a855f7, #f472b6);
+      background-size: 250% 250%;
+      animation: holoShift 5s ease infinite;
+      color: #ffffff;
+      box-shadow:
+        0 10px 22px -6px rgba(168, 85, 247, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-holo:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow:
+        0 14px 26px -6px rgba(244, 114, 182, 0.55),
+        inset 0 2px 4px rgba(255, 255, 255, 0.7);
+    }
+    .btn-holo:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    /* Selectable Pill Cards (Subject / Mode) */
+    .holo-select {
+      background: rgba(255, 255, 255, 0.78);
+      border: 2px solid rgba(216, 180, 254, 0.65);
+      transition: all 0.2s ease;
+    }
+    .holo-select:hover {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: #f472b6;
+      transform: translateY(-2px);
+    }
+    .holo-select.active {
+      background: linear-gradient(135deg, rgba(252, 231, 243, 0.95), rgba(243, 232, 255, 0.95));
+      border-color: #a855f7;
+      box-shadow:
+        0 8px 20px -6px rgba(168, 85, 247, 0.35),
+        inset 0 0 0 2px rgba(244, 114, 182, 0.35);
+    }
+
+    /* Answer Option Buttons */
+    .option-btn {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid rgba(216, 180, 254, 0.65);
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #fff1f8, #f5ebff);
+      border-color: #c084fc;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -6px rgba(168, 85, 247, 0.25);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    /* Correct & Wrong States */
+    .option-correct {
+      background: linear-gradient(135deg, #dcfce7, #bbf7d0) !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+      box-shadow: 0 8px 20px -6px rgba(22, 163, 74, 0.35) !important;
+      animation: popIn 0.32s ease;
+    }
+    .option-wrong {
+      background: linear-gradient(135deg, #fee2e2, #fecaca) !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+      box-shadow: 0 8px 20px -6px rgba(220, 38, 38, 0.3) !important;
+      animation: shakeX 0.38s ease;
+    }
+    .option-dimmed {
+      opacity: 0.6;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.97); }
+      55% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease forwards;
+    }
+
+    /* Shimmer Progress Bar */
+    .holo-progress-fill {
+      background: linear-gradient(90deg, #f472b6, #c084fc, #67e8f9, #f472b6);
+      background-size: 200% 100%;
+      animation: holoShift 3.5s linear infinite;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fdf2f8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(#f472b6, #a855f7);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-purple-900">
+
+  <!-- Background Holographic Blobs -->
+  <div class="holo-blob holo-blob-1"></div>
+  <div class="holo-blob holo-blob-2"></div>
+  <div class="holo-blob holo-blob-3"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification (Pengganti alert()) -->
+  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+    <div class="holo-card px-5 py-3 rounded-2xl flex items-center gap-3 shadow-xl border-2 border-pink-300">
+      <span id="toast-icon" class="text-xl">✨</span>
+      <span id="toast-msg" class="font-bold text-sm sm:text-base text-purple-900">Pesan</span>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal (Pengganti confirm()) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-purple-950/35 backdrop-blur-sm">
+    <div class="holo-card max-w-sm w-full rounded-3xl p-6 text-center animate-fade-up">
+      <div class="text-4xl mb-2">🥺</div>
+      <h3 class="text-xl font-bold text-purple-900 mb-2">Yakin mau keluar kuis?</h3>
+      <p class="text-sm text-purple-700 mb-6">Progres soal yang sudah dijawab bakal hilang lho, bestie!</p>
+      <div class="flex gap-3 justify-center">
+        <button id="btn-cancel-exit" class="flex-1 py-3 px-4 rounded-2xl font-bold bg-white/90 text-purple-800 border-2 border-purple-200 hover:bg-purple-50 transition">
+          Lanjut Kuis
+        </button>
+        <button id="btn-confirm-exit" class="flex-1 py-3 px-4 rounded-2xl font-bold bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md hover:opacity-95 transition">
+          Ya, Keluar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-3xl mx-auto px-4 py-6 sm:py-10 min-h-screen flex flex-col justify-center">
+
+    <!-- Top Mini Bar: Brand + Sound Toggle -->
+    <header class="flex items-center justify-between mb-5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pink-400 via-purple-400 to-cyan-300 flex items-center justify-center text-white text-xl shadow-md">
+          ✨
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold bg-gradient-to-r from-pink-600 via-purple-600 to-fuchsia-500 bg-clip-text text-transparent leading-tight">
+            HoloQuiz Kelas 4
+          </h1>
+          <p class="text-xs font-semibold text-purple-500">Belajar Seru Anti Ngantuk!</p>
+        </div>
+      </div>
+
+      <button id="btn-sound" title="Suara Efek" class="holo-card px-3.5 py-2 rounded-2xl text-sm font-bold text-purple-800 flex items-center gap-1.5 hover:scale-105 transition">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label" class="hidden sm:inline">Suara ON</span>
+      </button>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 1: SETUP / WELCOME SCREEN                          -->
+    <!-- ========================================================= -->
+    <main id="screen-home" class="holo-card rounded-3xl p-6 sm:p-8 animate-fade-up">
+      <div class="text-center mb-6">
+        <span class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-100 via-purple-100 to-cyan-100 text-purple-700 border border-white shadow-sm mb-3">
+          🌈 Edisi SD Kelas 4 • Holographic Edition
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-purple-950 mb-2">
+          Siap Jadi Juara Hari Ini? 🚀
+        </h2>
+        <p class="text-sm sm:text-base text-purple-700/90">
+          Isi namamu, pilih mata pelajaran, lalu tentukan gaya mainmu!
+        </p>
+      </div>
+
+      <!-- 1. Input Nama -->
+      <div class="mb-6">
+        <label for="input-name" class="block text-sm font-extrabold text-purple-900 mb-2">
+          1. Siapa Nama Kerenmu? ✨
+        </label>
+        <div class="relative">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-xl">🦄</span>
+          <input
+            id="input-name"
+            type="text"
+            maxlength="24"
+            placeholder="Ketik namamu di sini... (misal: Rafa / Dinda)"
+            class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white/90 border-2 border-purple-200 focus:border-pink-400 focus:ring-4 focus:ring-pink-200/50 outline-none text-purple-950 font-bold placeholder:font-semibold placeholder:text-purple-300 transition"
+          />
+        </div>
+      </div>
+
+      <!-- 2. Pilih Mata Pelajaran -->
+      <div class="mb-6">
+        <label class="block text-sm font-extrabold text-purple-900 mb-2">
+          2. Pilih Mata Pelajaran 📚
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" data-subject="bindo" class="subject-btn holo-select active rounded-2xl p-4 text-left flex items-start gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-pink-400 to-rose-400 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+              🇮🇩
+            </div>
+            <div>
+              <div class="font-display font-bold text-purple-950 text-base">Bahasa Indonesia</div>
+              <div class="text-xs font-bold text-pink-600 mb-1">40 Soal Pilihan Ganda</div>
+              <div class="text-xs text-purple-600/90">Teks Deskripsi, Surat Pribadi, Majas, Kata Baku</div>
+            </div>
+          </button>
+
+          <button type="button" data-subject="bing" class="subject-btn holo-select rounded-2xl p-4 text-left flex items-start gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-400 to-indigo-400 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+              🇬🇧
+            </div>
+            <div>
+              <div class="font-display font-bold text-purple-950 text-base">Bahasa Inggris</div>
+              <div class="text-xs font-bold text-purple-600 mb-1">40 Soal Pilihan Ganda</div>
+              <div class="text-xs text-purple-600/90">Living Room, Prepositions, Garden & Sunflower</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Pilih Mode -->
+      <div class="mb-7">
+        <label class="block text-sm font-extrabold text-purple-900 mb-2">
+          3. Pilih Mode Bermain 🎮
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" data-mode="timed" class="mode-btn holo-select active rounded-2xl p-4 text-left flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-fuchsia-400 to-pink-500 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+              ⏱️
+            </div>
+            <div>
+              <div class="font-display font-bold text-purple-950 text-base">Mode Diwaktuin</div>
+              <div class="text-xs text-purple-600/90">Tantangan 30 menit! Seru & bikin fokus.</div>
+            </div>
+          </button>
+
+          <button type="button" data-mode="relaxed" class="mode-btn holo-select rounded-2xl p-4 text-left flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-400 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+              ☁️
+            </div>
+            <div>
+              <div class="font-display font-bold text-purple-950 text-base">Mode Santai</div>
+              <div class="text-xs text-purple-600/90">Tanpa batas waktu, mikir pelan-pelan aja.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Start Button -->
+      <button id="btn-start" class="btn-holo w-full py-4 px-6 rounded-2xl font-display font-bold text-lg sm:text-xl tracking-wide flex items-center justify-center gap-2">
+        <span>Mulai Kuis Sekarang!</span>
+        <span>✨</span>
+      </button>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 2: QUIZ SCREEN                                     -->
+    <!-- ========================================================= -->
+    <section id="screen-quiz" class="hidden space-y-4 animate-fade-up">
+
+      <!-- Quiz Status Bar -->
+      <div class="holo-card rounded-3xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <button id="btn-exit-quiz" title="Kembali ke Menu" class="w-9 h-9 rounded-xl bg-white/90 border border-purple-200 text-purple-700 hover:bg-pink-50 flex items-center justify-center font-bold transition">
+              🏠
+            </button>
+            <div>
+              <div class="text-xs font-bold text-purple-500" id="quiz-subject-label">Bahasa Indonesia</div>
+              <div class="text-sm sm:text-base font-extrabold text-purple-950" id="quiz-player-name">Halo, Pemain!</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <!-- Timer / Relaxed Badge -->
+            <div id="quiz-timer-badge" class="px-3.5 py-1.5 rounded-xl bg-white/90 border border-pink-200 font-display font-bold text-sm text-pink-600 flex items-center gap-1.5 shadow-sm">
+              <span>⏱️</span>
+              <span id="quiz-timer-text">30:00</span>
+            </div>
+            <!-- Live Correct Counter -->
+            <div class="px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 font-display font-bold text-sm text-emerald-700 flex items-center gap-1 shadow-sm">
+              <span>✅</span>
+              <span id="quiz-correct-count">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="flex items-center justify-between text-xs font-extrabold text-purple-700 mb-1.5">
+          <span id="quiz-progress-text">Soal 1 dari 40</span>
+          <span id="quiz-progress-percent">3%</span>
+        </div>
+        <div class="w-full h-3 bg-white/80 rounded-full overflow-hidden border border-purple-100 p-0.5">
+          <div id="quiz-progress-bar" class="holo-progress-fill h-full rounded-full transition-all duration-300" style="width: 2.5%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="holo-card rounded-3xl p-5 sm:p-7">
+        <!-- Section / Unit Tag -->
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <span id="quiz-section-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-pink-100 to-purple-100 text-purple-700 border border-white shadow-sm">
+            Bagian 1
+          </span>
+          <span id="quiz-number-pill" class="text-xs font-extrabold text-purple-400">
+            #1
+          </span>
+        </div>
+
+        <!-- Optional Reading Passage / Box -->
+        <div id="quiz-passage-box" class="hidden mb-4 p-4 rounded-2xl bg-white/85 border-2 border-purple-200/80 text-sm sm:text-base text-purple-900 leading-relaxed shadow-inner">
+        </div>
+
+        <!-- Question Text -->
+        <h3 id="quiz-question-text" class="text-lg sm:text-xl font-bold text-purple-950 leading-snug mb-5">
+          Memuat pertanyaan...
+        </h3>
+
+        <!-- Options List -->
+        <div id="quiz-options-container" class="space-y-3">
+          <!-- Buttons generated via JS -->
+        </div>
+
+        <!-- Kid-Friendly Explanation Box (Hidden until answered) -->
+        <div id="quiz-explanation-box" class="hidden mt-5 p-4 sm:p-5 rounded-2xl border-2 animate-fade-up">
+          <div class="flex items-start gap-3">
+            <div id="explanation-emoji" class="text-2xl sm:text-3xl shrink-0">💡</div>
+            <div class="flex-1">
+              <div id="explanation-status" class="font-display font-bold text-base sm:text-lg mb-1">
+                Keren! Jawabanmu Benar!
+              </div>
+              <p id="explanation-text" class="text-sm sm:text-base leading-relaxed font-semibold">
+                Penjelasan muncul di sini.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Button (Hidden until answered) -->
+        <div id="quiz-next-wrapper" class="hidden mt-5">
+          <button id="btn-next-question" class="btn-holo w-full py-3.5 px-6 rounded-2xl font-display font-bold text-base sm:text-lg flex items-center justify-center gap-2">
+            <span id="btn-next-label">Soal Selanjutnya</span>
+            <span>➡️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SCREEN 3: RESULT / SCORE SCREEN                           -->
+    <!-- ========================================================= -->
+    <section id="screen-result" class="hidden space-y-4 animate-fade-up">
+      <div class="holo-card rounded-3xl p-6 sm:p-8 text-center">
+        <div id="result-emoji" class="text-6xl mb-3">🏆</div>
+        <div class="inline-block px-4 py-1 rounded-full bg-white/85 border border-purple-200 text-xs sm:text-sm font-extrabold text-purple-700 mb-2" id="result-subject-tag">
+          Bahasa Indonesia • Mode Santai
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-purple-950 mb-1">
+          Kuis Selesai, <span id="result-player-name" class="text-pink-600">Bestie</span>!
+        </h2>
+
+        <!-- Score Circle -->
+        <div class="my-6 flex justify-center">
+          <div class="w-40 h-40 rounded-full bg-gradient-to-br from-pink-400 via-purple-400 to-cyan-300 p-1.5 shadow-xl">
+            <div class="w-full h-full rounded-full bg-white/95 flex flex-col items-center justify-center">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-purple-400">Skor Akhir</span>
+              <span id="result-score-value" class="font-display text-5xl font-bold bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-transparent">
+                100
+              </span>
+              <span class="text-xs font-bold text-purple-400">dari 100</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gen-Z Plenger Friendly Motivation Box -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-pink-50 via-purple-50 to-cyan-50 border-2 border-white shadow-inner mb-6">
+          <div id="result-tier-title" class="font-display font-bold text-lg sm:text-xl text-purple-900 mb-1.5">
+            ANJAYYY SLEBEW! 💅✨
+          </div>
+          <p id="result-motivation-text" class="text-sm sm:text-base font-bold text-purple-800/90 leading-relaxed">
+            Kata motivasi keren muncul di sini.
+          </p>
+        </div>
+
+        <!-- Mini Stats Grid -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mb-6">
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-bold text-emerald-600">Benar</div>
+            <div id="result-correct" class="font-display text-2xl font-bold text-emerald-700">0</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200">
+            <div class="text-xs font-bold text-rose-600">Salah</div>
+            <div id="result-wrong" class="font-display text-2xl font-bold text-rose-700">0</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-purple-50 border border-purple-200">
+            <div class="text-xs font-bold text-purple-600">Waktu</div>
+            <div id="result-time" class="font-display text-xl sm:text-2xl font-bold text-purple-700">Santai</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <button id="btn-retry" class="btn-holo py-3.5 px-5 rounded-2xl font-display font-bold text-base flex items-center justify-center gap-2">
+            <span>🔄</span>
+            <span>Main Lagi (Mapel Ini)</span>
+          </button>
+          <button id="btn-back-home" class="py-3.5 px-5 rounded-2xl font-display font-bold text-base bg-white/90 text-purple-800 border-2 border-purple-200 hover:bg-purple-50 transition flex items-center justify-center gap-2">
+            <span>📚</span>
+            <span>Ganti Mapel / Mode</span>
+          </button>
+        </div>
+
+        <!-- Toggle Wrong Answers Review -->
+        <button id="btn-toggle-review" class="hidden w-full py-3 px-4 rounded-2xl font-bold text-sm text-pink-600 bg-pink-50/80 border border-pink-200 hover:bg-pink-100/80 transition">
+          📝 Lihat Soal yang Masih Salah (<span id="review-wrong-count">0</span>)
+        </button>
+      </div>
+
+      <!-- Review Container -->
+      <div id="review-container" class="hidden space-y-3 animate-fade-up">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+       BANK SOAL LENGKAP (80 SOAL: 40 BAHASA INDONESIA + 40 BAHASA INGGRIS)
+       Setiap soal dilengkapi kunci jawaban akurat & penjelasan ramah anak SD.
+       ========================================================================= */
+
+    const SURAT_PRIBADI_PASSAGE = `
+      <div class="text-xs font-extrabold uppercase tracking-wider text-pink-500 mb-2">💌 Penggalan Surat Pribadi (Untuk Soal No. 11–14)</div>
+      <div class="font-serif sm:font-sans space-y-1.5 text-purple-950">
+        <p class="text-right font-bold">Bandung, 12 November 2026</p>
+        <p>Untuk sahabatku, Rina<br/>di Yogyakarta</p>
+        <p>Halo, Rina! Apa kabar? Semoga kamu dan keluarga selalu sehat ya.</p>
+        <p>Rin, liburan sekolah bulan depan aku dan keluargaku berencana pergi ke Yogyakarta. Kami akan mengunjungi Candi Prambanan dan Malioboro. Kalau kamu sedang tidak sibuk, aku ingin sekali mampir ke rumahmu. Sudah lama sekali kita tidak bermain bersama.</p>
+        <p>Sekian dulu surat dariku ya. Aku tunggu balasan suratmu.</p>
+        <p class="pt-1">Salam hangat,<br/><strong>Dinda</strong></p>
+      </div>
+    `;
+
+    const OLAHRAGA_PAGI_PASSAGE = `
+      <div class="text-xs font-extrabold uppercase tracking-wider text-pink-500 mb-1.5">📖 Bacaan Paragraf (Untuk Soal No. 24–25)</div>
+      <p class="italic">"Olahraga pagi memiliki banyak manfaat bagi kesehatan tubuh. Berlari santai di pagi hari dapat melancarkan peredaran darah. Selain itu, udara pagi yang masih segar sangat baik untuk paru-paru kita. Tubuh pun menjadi lebih bugar dan bersemangat menjalani aktivitas."</p>
+    `;
+
+    const SINTA_GARDEN_PASSAGE = `
+      <div class="text-xs font-extrabold uppercase tracking-wider text-purple-500 mb-1.5">🌻 Short Text (For Questions No. 26–27)</div>
+      <p class="italic">"Sinta has a small garden behind her house. There are red roses, yellow sunflowers, and green grass. There is also a small pond with orange fish."</p>
+    `;
+
+    const SUNFLOWER_PROCEDURE_PASSAGE = `
+      <div class="text-xs font-extrabold uppercase tracking-wider text-purple-500 mb-1.5">🌱 Procedure Text (For Questions No. 34–38)</div>
+      <div class="space-y-1.5 text-sm sm:text-base">
+        <p class="font-extrabold text-purple-950">How to Plant Sunflower Seeds</p>
+        <p><strong>Materials:</strong> Sunflower seeds, a pot, soil, a small shovel, and water.</p>
+        <p class="font-bold">Steps:</p>
+        <ol class="list-decimal list-inside space-y-0.5 pl-1">
+          <li>First, put some soil into the pot using a small shovel.</li>
+          <li>Second, make a small hole in the soil with your finger.</li>
+          <li>Next, put the sunflower seeds into the hole.</li>
+          <li>Then, cover the seeds gently with soil.</li>
+          <li>After that, water the soil using a watering can.</li>
+          <li>Finally, put the pot in a sunny place so the seeds can grow well.</li>
+        </ol>
+      </div>
+    `;
+
+    const QUIZ_DATA = {
+      bindo: {
+        title: "Bahasa Indonesia",
+        icon: "🇮🇩",
+        questions: [
+          // BAGIAN 1 (1-10)
+          {
+            no: 1,
+            section: "Bagian 1 • Teks Deskripsi & Argumentasi",
+            q: "Teks yang menggambarkan suatu objek, tempat, atau peristiwa secara rinci sehingga pembaca seolah-olah melihat, mendengar, atau merasakan sendiri disebut teks ...",
+            options: ["argumentasi", "deskripsi", "prosedur", "narasi"],
+            answer: 1, // B
+            explanation: "Teks deskripsi itu teks yang melukiskan atau menggambarkan sesuatu dengan detail, biar pembaca bisa ikut membayangkan seolah melihat langsung!"
+          },
+          {
+            no: 2,
+            section: "Bagian 1 • Teks Deskripsi & Argumentasi",
+            q: "Teks yang berisi pendapat penulis disertai alasan dan bukti nyata untuk meyakinkan pembaca disebut teks ...",
+            options: ["deskripsi", "fiksi", "argumentasi", "petunjuk"],
+            answer: 2, // C
+            explanation: "Ingat kata 'argumen' yang artinya pendapat! Jadi teks argumentasi berisi pendapat yang dikuatkan dengan alasan dan bukti biar pembaca percaya."
+          },
+          {
+            no: 3,
+            section: "Bagian 1 • Teks Deskripsi & Argumentasi",
+            q: "Tujuan utama dari penulisan teks deskripsi adalah ...",
+            options: [
+              "mengajak pembaca membeli suatu barang",
+              "menceritakan kisah fiksi tentang hewan",
+              "menjelaskan langkah-langkah membuat sesuatu",
+              "menggambarkan keadaan suatu objek secara jelas dan rinci"
+            ],
+            answer: 3, // D
+            explanation: "Tujuan teks deskripsi adalah menggambarkan ciri-ciri suatu benda, hewan, atau tempat secara jelas dan lengkap."
+          },
+          {
+            no: 4,
+            section: "Bagian 1 • Teks Deskripsi & Argumentasi",
+            passage: `<p class="italic">"Kucingku bernama Mochi. Bulunya berwarna putih bersih dan sangat lembut saat dielus. Matanya bulat berwarna biru cerah, serta ekornya panjang dan melengkung ke atas."</p>`,
+            q: "Paragraf tersebut termasuk jenis teks ...",
+            options: ["deskripsi", "argumentasi", "persuasi", "wawancara"],
+            answer: 0, // A
+            explanation: "Paragraf ini menceritakan ciri-ciri fisik kucing Mochi (warna bulu, bentuk mata, panjang ekor), jadi jelas ini teks deskripsi!"
+          },
+          {
+            no: 5,
+            section: "Bagian 1 • Teks Deskripsi & Argumentasi",
+            passage: `<p class="italic">"Menurut saya, membawa botol minum sendiri ke sekolah sangat penting karena dapat mengurangi tumpukan sampah plastik."</p>`,
+            q: "Kalimat tersebut merupakan contoh teks ...",
+            options: ["deskripsi", "puisi", "dongeng", "argumentasi"],
+            answer: 3, // D
+            explanation: "Ada kata 'Menurut saya' (pendapat) dan 'karena...' (alasan). Itu adalah ciri khas teks argumentasi!"
+          },
+          {
+            no: 6,
+            section: "Bagian 1 • Awalan ber-",
+            q: "Kata dasar \"ajar\" jika diberi awalan ber- akan berubah bentuk menjadi ...",
+            options: ["berajar", "beajar", "belajar", "berpelajar"],
+            answer: 2, // C
+            explanation: "Khusus kata dasar 'ajar', awalan 'ber-' berubah menjadi 'bel-'. Jadi ber- + ajar = belajar!"
+          },
+          {
+            no: 7,
+            section: "Bagian 1 • Awalan ber-",
+            q: "Penggunaan awalan ber- yang tepat pada kata dasar \"kerja\" terdapat dalam kalimat ...",
+            options: [
+              "Ayah berkerja keras setiap hari untuk keluarga.",
+              "Ayah bekerja di kantor sejak pukul delapan pagi.",
+              "Ibu sedang berkerja sama membersihkan taman.",
+              "Kakak sudah mulai berkerja di toko buku."
+            ],
+            answer: 1, // B
+            explanation: "Karena suku kata pertama 'kerja' mengandung bunyi '-er-', awalan 'ber-' berubah jadi 'be-'. Jadi yang benar adalah 'bekerja', bukan 'berkerja'."
+          },
+          {
+            no: 8,
+            section: "Bagian 1 • Awalan ber-",
+            q: "Kata \"bersepeda\" dalam kalimat \"Adik bersepeda di taman setiap sore\" memiliki makna ...",
+            options: [
+              "menggunakan atau mengendarai sepeda",
+              "mempunyai banyak sepeda",
+              "menjual sepeda di taman",
+              "memperbaiki sepeda yang rusak"
+            ],
+            answer: 0, // A
+            explanation: "Bersepeda artinya sedang mengendarai atau menggunakan sepeda. Sama seperti bermobil atau bersepatu!"
+          },
+          {
+            no: 9,
+            section: "Bagian 1 • Konjungsi Antarkalimat",
+            q: "Kata penghubung yang berfungsi menghubungkan dua kalimat yang berbeda dan diletakkan di awal kalimat kedua disebut ...",
+            options: ["kata depan", "kata sifat", "konjungsi intrakalimat", "konjungsi antarkalimat"],
+            answer: 3, // D
+            explanation: "Konjungsi artinya kata penghubung. Karena menghubungkan antar kalimat (satu kalimat dengan kalimat lain), namanya konjungsi antarkalimat."
+          },
+          {
+            no: 10,
+            section: "Bagian 1 • Konjungsi Antarkalimat",
+            passage: `<p class="italic">"Hujan turun sangat deras sejak pagi hari. <strong>...</strong>, halaman sekolah menjadi tergenang air."</p>`,
+            q: "Konjungsi antarkalimat yang paling tepat untuk melengkapi bagian rumpang tersebut adalah ...",
+            options: ["Meskipun demikian", "Oleh karena itu", "Sebaliknya", "Akan tetapi"],
+            answer: 1, // B
+            explanation: "Kalimat kedua adalah akibat dari hujan deras. Jadi kata hubung sebab-akibat yang paling pas adalah 'Oleh karena itu'."
+          },
+
+          // BAGIAN 2 (11-20)
+          {
+            no: 11,
+            section: "Bagian 2 • Surat Pribadi",
+            passage: SURAT_PRIBADI_PASSAGE,
+            q: "Siapakah pengirim surat pribadi tersebut?",
+            options: ["Dinda", "Rina", "Ibu Dinda", "Keluarga Rina"],
+            answer: 0, // A
+            explanation: "Nama pengirim surat selalu ada di bagian paling bawah surat. Di situ tertulis 'Salam hangat, Dinda'. Jadi pengirimnya adalah Dinda!"
+          },
+          {
+            no: 12,
+            section: "Bagian 2 • Surat Pribadi",
+            passage: SURAT_PRIBADI_PASSAGE,
+            q: "Di kota manakah penerima surat tersebut tinggal?",
+            options: ["Bandung", "Jakarta", "Yogyakarta", "Surabaya"],
+            answer: 2, // C
+            explanation: "Di bagian alamat tujuan tertulis 'Untuk sahabatku, Rina di Yogyakarta'. Jadi Rina (penerima surat) tinggal di Yogyakarta."
+          },
+          {
+            no: 13,
+            section: "Bagian 2 • Surat Pribadi",
+            passage: SURAT_PRIBADI_PASSAGE,
+            q: "Kapan surat pribadi tersebut ditulis?",
+            options: ["12 November 2026", "12 Desember 2026", "Saat liburan sekolah", "Bulan depan"],
+            answer: 0, // A
+            explanation: "Lihat pojok atas surat! Tertulis 'Bandung, 12 November 2026'. Itulah tanggal suratnya ditulis."
+          },
+          {
+            no: 14,
+            section: "Bagian 2 • Surat Pribadi",
+            passage: SURAT_PRIBADI_PASSAGE,
+            q: "Apa tujuan utama Dinda menulis surat kepada Rina?",
+            options: [
+              "Mengajak Rina pindah ke Bandung",
+              "Meminta Rina membelikan oleh-oleh dari Malioboro",
+              "Mengucapkan selamat ulang tahun kepada Rina",
+              "Mengabarkan bahwa ia akan berlibur ke Yogyakarta dan ingin mampir"
+            ],
+            answer: 3, // D
+            explanation: "Di isi surat, Dinda bercerita mau liburan ke Yogyakarta bulan depan dan ingin mampir main ke rumah Rina."
+          },
+          {
+            no: 15,
+            section: "Bagian 2 • Surat Pribadi",
+            q: "Bahasa yang digunakan dalam penulisan surat pribadi umumnya bersifat ...",
+            options: [
+              "sangat kaku dan penuh istilah hukum",
+              "resmi dan harus memakai kop surat instansi",
+              "santai, akrab, tetapi tetap sopan",
+              "singkat seperti kalimat larangan"
+            ],
+            answer: 2, // C
+            explanation: "Karena surat pribadi dikirim ke teman atau keluarga, bahasanya boleh santai dan akrab, tapi tetap harus sopan ya!"
+          },
+          {
+            no: 16,
+            section: "Bagian 2 • Surat Pribadi",
+            q: "Bagian surat pribadi \"Bandung, 12 November 2026\" disebut bagian ...",
+            options: ["alamat tujuan surat", "tempat dan tanggal surat", "salam pembuka", "isi surat"],
+            answer: 1, // B
+            explanation: "'Bandung' adalah tempat menulis surat, dan '12 November 2026' adalah tanggalnya. Jadi ini bagian tempat dan tanggal surat."
+          },
+          {
+            no: 17,
+            section: "Bagian 2 • Surat Pribadi",
+            q: "Kalimat \"Halo, Rina! Apa kabar?\" dalam struktur surat pribadi termasuk bagian ...",
+            options: ["salam pembuka", "salam penutup", "paragraf penutup", "alamat pengirim"],
+            answer: 0, // A
+            explanation: "Menyapa dengan 'Halo, Rina! Apa kabar?' berada di awal sebelum isi surat, jadi itu disebut salam pembuka."
+          },
+          {
+            no: 18,
+            section: "Bagian 2 • Surat Pribadi",
+            q: "Bagian surat pribadi yang memuat maksud, kabar, atau tujuan penulis mengirimkan surat disebut ...",
+            options: ["tempat dan tanggal surat", "salam pembuka", "nama terang pengirim", "isi surat"],
+            answer: 3, // D
+            explanation: "Bagian utama yang berisi cerita, kabar, atau tujuan kita mengirim surat disebut isi surat."
+          },
+          {
+            no: 19,
+            section: "Bagian 2 • Surat Pribadi",
+            passage: `<p class="italic">"Sekian dulu surat dariku ya. Aku tunggu balasan suratmu."</p>`,
+            q: "Kutipan tersebut termasuk bagian ...",
+            options: ["pembuka surat", "alamat tujuan", "salam pembuka", "kalimat penutup surat"],
+            answer: 3, // D
+            explanation: "Kata 'Sekian dulu surat dariku ya' dipakai untuk mengakhiri surat, jadi termasuk kalimat penutup surat."
+          },
+          {
+            no: 20,
+            section: "Bagian 2 • Surat Pribadi",
+            q: "Berikut ini yang tidak termasuk bagian dari surat pribadi adalah ...",
+            options: [
+              "salam pembuka",
+              "kop surat dan nomor surat resmi",
+              "isi surat",
+              "nama dan tanda tangan pengirim"
+            ],
+            answer: 1, // B
+            explanation: "Kop surat dan nomor surat resmi hanya ada di surat dinas/resmi (misalnya surat dari sekolah), tidak dipakai di surat pribadi."
+          },
+
+          // BAGIAN 3 (21-30)
+          {
+            no: 21,
+            section: "Bagian 3 • Ide Pokok & Pendukung",
+            q: "Gagasan utama yang menjadi inti pembahasan dalam sebuah paragraf disebut ...",
+            options: ["ide pokok", "ide pendukung", "kalimat penjelas", "judul bacaan"],
+            answer: 0, // A
+            explanation: "Inti atau gagasan utama yang paling penting dalam sebuah paragraf disebut ide pokok."
+          },
+          {
+            no: 22,
+            section: "Bagian 3 • Ide Pokok & Pendukung",
+            q: "Gagasan tambahan yang berfungsi menjelaskan atau menguraikan ide pokok disebut ...",
+            options: ["ide pendukung", "kalimat utama", "tema cerita", "kata kunci"],
+            answer: 0, // A
+            explanation: "Ide yang tugasnya mendukung dan menjelaskan ide pokok biar makin jelas disebut ide pendukung!"
+          },
+          {
+            no: 23,
+            section: "Bagian 3 • Ide Pokok & Pendukung",
+            q: "Dalam sebuah paragraf, ide pokok selalu terdapat di dalam ...",
+            options: ["kalimat tanya", "kalimat perintah", "kalimat utama", "kalimat penjelas"],
+            answer: 2, // C
+            explanation: "Rumah dari ide pokok adalah kalimat utama. Biasanya letaknya di awal atau di akhir paragraf."
+          },
+          {
+            no: 24,
+            section: "Bagian 3 • Ide Pokok & Pendukung",
+            passage: OLAHRAGA_PAGI_PASSAGE,
+            q: "Ide pokok dari paragraf tersebut adalah ...",
+            options: [
+              "Udara pagi sangat segar bagi paru-paru",
+              "Berlari santai melancarkan peredaran darah",
+              "Tubuh menjadi lebih bersemangat saat bermain",
+              "Olahraga pagi memiliki banyak manfaat bagi kesehatan tubuh"
+            ],
+            answer: 3, // D
+            explanation: "Kalimat pertama membahas inti seluruh paragraf, yaitu olahraga pagi punya banyak manfaat untuk kesehatan. Kalimat lainnya hanya menjelaskan contoh manfaatnya."
+          },
+          {
+            no: 25,
+            section: "Bagian 3 • Ide Pokok & Pendukung",
+            passage: OLAHRAGA_PAGI_PASSAGE,
+            q: "Berikut ini yang termasuk ide pendukung pada paragraf tersebut adalah ...",
+            options: [
+              "Olahraga pagi hanya boleh dilakukan oleh orang dewasa",
+              "Berlari santai di pagi hari dapat melancarkan peredaran darah",
+              "Olahraga malam membuat tubuh cepat lelah",
+              "Semua anak harus ikut lomba lari di sekolah"
+            ],
+            answer: 1, // B
+            explanation: "Kalimat 'Berlari santai di pagi hari dapat melancarkan peredaran darah' ada di bacaan dan menjelaskan salah satu manfaat olahraga pagi."
+          },
+          {
+            no: 26,
+            section: "Bagian 3 • Majas Personifikasi",
+            q: "Gaya bahasa yang mengumpamakan benda mati seolah-olah hidup dan berperilaku seperti manusia disebut majas ...",
+            options: ["personifikasi", "hiperbola", "metafora", "perbandingan"],
+            answer: 0, // A
+            explanation: "Ingat kata bahasa Inggris 'person' yang artinya orang! Majas personifikasi membuat benda mati jadi bertingkah kayak orang (manusia)."
+          },
+          {
+            no: 27,
+            section: "Bagian 3 • Majas Personifikasi",
+            q: "Berikut ini yang merupakan contoh kalimat bermajas personifikasi adalah ...",
+            options: [
+              "Adik sedang menyiram bunga melati di halaman.",
+              "Angin malam berbisik lembut di telingaku.",
+              "Ayah membeli buah mangga yang sangat manis.",
+              "Kucing itu tidur pulas di atas karpet."
+            ],
+            answer: 1, // B
+            explanation: "Angin itu bukan manusia jadi nggak bisa berbisik beneran. Membuat angin seolah bisa 'berbisik' adalah contoh majas personifikasi!"
+          },
+          {
+            no: 28,
+            section: "Bagian 3 • Majas Personifikasi",
+            passage: `<p class="italic">"Daun kelapa di tepi pantai itu melambai-lambai menyambut kedatangan kami."</p>`,
+            q: "Bagian yang menunjukkan ciri majas personifikasi pada kalimat tersebut adalah ...",
+            options: ["melambai-lambai menyambut", "daun kelapa", "di tepi pantai", "kedatangan kami"],
+            answer: 0, // A
+            explanation: "Melambai-lambai dan menyambut tamu adalah kegiatan manusia, tapi di kalimat ini dilakukan oleh daun kelapa!"
+          },
+          {
+            no: 29,
+            section: "Bagian 3 • Majas Personifikasi",
+            passage: `<p class="italic">"Suara jam weker di kamarku <strong>...</strong> setiap pagi agar aku tidak terlambat sekolah."</p>`,
+            q: "Kata yang tepat untuk melengkapi kalimat tersebut agar menjadi majas personifikasi adalah ...",
+            options: [
+              "berbunyi keras",
+              "terjatuh ke lantai",
+              "berteriak membangunkanku",
+              "diletakkan di meja"
+            ],
+            answer: 2, // C
+            explanation: "Manusia bisa berteriak, sedangkan jam weker aslinya cuma berbunyi. Jadi 'berteriak membangunkanku' adalah majas personifikasi!"
+          },
+          {
+            no: 30,
+            section: "Bagian 3 • Majas Personifikasi",
+            q: "Manakah di antara kalimat berikut yang bukan merupakan contoh majas personifikasi?",
+            options: [
+              "Ombak di laut berlarian mengejar tepi pantai.",
+              "Matahari tersenyum cerah menyinari pagi ini.",
+              "Pensil itu menari-nari dengan lincah di atas kertas.",
+              "Kakak membaca buku cerita di ruang tamu."
+            ],
+            answer: 3, // D
+            explanation: "Kakak adalah manusia sungguhan dan membaca buku adalah hal yang biasa dilakukan manusia. Jadi ini bukan majas personifikasi."
+          },
+
+          // BAGIAN 4 (31-40)
+          {
+            no: 31,
+            section: "Bagian 4 • Kalimat Persuasif",
+            q: "Kalimat yang bertujuan mengajak, membujuk, atau memengaruhi orang lain agar mengikuti pesan yang disampaikan disebut kalimat ...",
+            options: ["tanya", "berita", "persuasif", "pasif"],
+            answer: 2, // C
+            explanation: "Kalimat persuasif itu kalimat ajakan atau bujukan supaya orang lain mau melakukan sesuatu yang baik."
+          },
+          {
+            no: 32,
+            section: "Bagian 4 • Kalimat Persuasif",
+            q: "Kata yang sering digunakan untuk mengawali kalimat persuasif adalah ...",
+            options: ["mengapa dan kapan", "ayo dan mari", "adalah dan yaitu", "karena dan sebab"],
+            answer: 1, // B
+            explanation: "Kata 'ayo', 'mari', atau 'yuk' adalah kata ajakan yang paling sering dipakai di awal kalimat persuasif."
+          },
+          {
+            no: 33,
+            section: "Bagian 4 • Kalimat Persuasif",
+            q: "Berikut ini yang merupakan contoh kalimat persuasif tentang kebersihan lingkungan adalah ...",
+            options: [
+              "Di mana letak tempat sampah organik di sekolah ini?",
+              "Petugas kebersihan menyapu halaman setiap pagi.",
+              "Ayo, buanglah sampah pada tempatnya agar lingkungan tetap bersih!",
+              "Halaman sekolah kita sangat luas dan banyak pepohonan."
+            ],
+            answer: 2, // C
+            explanation: "Kalimat C diawali kata 'Ayo' dan mengajak kita membuang sampah pada tempatnya supaya lingkungan bersih."
+          },
+          {
+            no: 34,
+            section: "Bagian 4 • Kalimat Persuasif",
+            passage: `<p class="italic">"<strong>...</strong>, rajin membaca buku sejak dini untuk membuka jendela dunia!"</p>`,
+            q: "Kata yang tepat untuk melengkapi kalimat persuasif tersebut adalah ...",
+            options: ["Mari", "Siapa", "Jangan", "Kapan"],
+            answer: 0, // A
+            explanation: "Karena poster ini mengajak hal yang baik (rajin membaca buku), kata ajakan yang paling tepat adalah 'Mari'."
+          },
+          {
+            no: 35,
+            section: "Bagian 4 • Kalimat Persuasif",
+            q: "Kalimat persuasif paling sering kita temukan pada media berupa ...",
+            options: ["daftar absensi kelas", "jadwal pelajaran", "kamus bahasa", "iklan dan poster"],
+            answer: 3, // D
+            explanation: "Iklan dan poster dibuat untuk mengajak atau membujuk orang lain, jadi keduanya penuh dengan kalimat persuasif!"
+          },
+          {
+            no: 36,
+            section: "Bagian 4 • Kata Baku",
+            q: "Kata yang penulisan dan pengucapannya sesuai dengan kaidah bahasa Indonesia yang benar dan tercantum dalam KBBI disebut ...",
+            options: ["kata tidak baku", "kata daerah", "kata serapan", "kata baku"],
+            answer: 3, // D
+            explanation: "Kata baku adalah kata yang penulisannya resmi dan benar sesuai Kamus Besar Bahasa Indonesia (KBBI)."
+          },
+          {
+            no: 37,
+            section: "Bagian 4 • Kata Baku",
+            q: "Penulisan kata baku yang benar dari kata \"apotik\" adalah ...",
+            options: ["apotek", "apoteker", "apoteik", "apotiek"],
+            answer: 0, // A
+            explanation: "Sesuai KBBI, penulisan yang benar pakai huruf 'e', yaitu 'apotek' (bukan apotik). Ingat aja kata 'apoteker' pakai 'e'!"
+          },
+          {
+            no: 38,
+            section: "Bagian 4 • Kata Baku",
+            passage: `<p class="italic">"Dokter memberikan <strong>nasehat</strong> agar pasien rutin berolahraga dan mengurangi <strong>aktifitas</strong> berat."</p>`,
+            q: "Perbaikan dua kata bercetak tebal tersebut menjadi kata baku yang tepat adalah ...",
+            options: [
+              "nasihat dan aktifitas",
+              "nasehat dan aktivitas",
+              "nasihat dan aktivitas",
+              "nasihah dan aktivitas"
+            ],
+            answer: 2, // C
+            explanation: "Kata baku yang benar di KBBI adalah 'nasihat' (pakai i, bukan e) dan 'aktivitas' (pakai v, bukan f)."
+          },
+          {
+            no: 39,
+            section: "Bagian 4 • Kata Baku",
+            q: "Kelompok kata berikut yang seluruhnya merupakan kata baku sesuai KBBI adalah ...",
+            options: [
+              "praktik, antre, jadwal",
+              "praktek, antri, jadual",
+              "praktik, antri, jadwal",
+              "praktek, antre, jadual"
+            ],
+            answer: 0, // A
+            explanation: "Ingat baik-baik ya! Yang baku adalah: praktik (pakai i), antre (pakai e), dan jadwal (pakai w)."
+          },
+          {
+            no: 40,
+            section: "Bagian 4 • Kata Baku",
+            q: "Kata baku yang tepat untuk melengkapi kalimat \"Setiap hari Senin, para siswa berbaris dengan ... di lapangan\" adalah ...",
+            options: ["rapih", "rappi", "rapi", "rapie"],
+            answer: 2, // C
+            explanation: "Penulisan kata baku yang benar adalah 'rapi' tanpa huruf 'h' di belakangnya!"
+          }
+        ]
+      },
+
+      bing: {
+        title: "Bahasa Inggris",
+        icon: "🇬🇧",
+        questions: [
+          // UNIT 3 (1-20)
+          {
+            no: 1,
+            section: "Unit 3 • Describing a Living Room",
+            q: "We usually sit on a soft ... to watch television in the living room.",
+            options: ["bed", "sofa", "stove", "sink"],
+            answer: 1, // B
+            explanation: "Di ruang tamu (living room), kita duduk di atas 'sofa' yang empuk buat nonton TV. Bed = kasur, stove = kompor, sink = wastafel."
+          },
+          {
+            no: 2,
+            section: "Unit 3 • Describing a Living Room",
+            q: "\"Vas bunga\" in English is ...",
+            options: ["curtain", "carpet", "vase", "clock"],
+            answer: 2, // C
+            explanation: "Vas bunga dalam bahasa Inggris adalah 'vase' (dibaca: veis). Curtain = gorden, carpet = karpet, clock = jam dinding."
+          },
+          {
+            no: 3,
+            section: "Unit 3 • Describing a Living Room",
+            q: "My father puts his favorite novels on the ... in the living room.",
+            options: ["bookshelf", "pillow", "bathtub", "frying pan"],
+            answer: 0, // A
+            explanation: "Tempat menyimpan buku atau novel adalah rak buku, bahasa Inggrisnya 'bookshelf' (book = buku, shelf = rak)."
+          },
+          {
+            no: 4,
+            section: "Unit 3 • Describing a Living Room",
+            q: "We hang a ... on the wall to see the time.",
+            options: ["table", "carpet", "window", "clock"],
+            answer: 3, // D
+            explanation: "Untuk melihat waktu (see the time), kita menggantung jam dinding atau 'clock' di tembok!"
+          },
+          {
+            no: 5,
+            section: "Unit 3 • Describing a Living Room",
+            passage: `<div class="text-sm sm:text-base font-bold space-y-0.5"><p>(1) Sofa</p><p>(2) Television</p><p>(3) Refrigerator</p><p>(4) Coffee table</p></div>`,
+            q: "Which objects are usually in the living room?",
+            options: [
+              "(1), (2), and (3)",
+              "(1), (2), and (4)",
+              "(1), (3), and (4)",
+              "(2), (3), and (4)"
+            ],
+            answer: 1, // B
+            explanation: "Sofa, Television, dan Coffee table (meja tamu) ada di ruang tamu. Sedangkan Refrigerator (kulkas) biasanya ada di dapur!"
+          },
+          {
+            no: 6,
+            section: "Unit 3 • Describing a Living Room",
+            q: "There is a soft ... on the floor under the coffee table.",
+            options: ["lamp", "picture", "carpet", "mirror"],
+            answer: 2, // C
+            explanation: "Benda empuk yang diletakkan di lantai di bawah meja tamu adalah karpet, alias 'carpet'."
+          },
+          {
+            no: 7,
+            section: "Unit 3 • Describing a Living Room",
+            q: "When the living room is dark at night, we turn on the ...",
+            options: ["lamp", "curtain", "door", "chair"],
+            answer: 0, // A
+            explanation: "Kalau ruangan gelap (dark) di malam hari, kita menyalakan lampu atau 'lamp' biar terang!"
+          },
+          {
+            no: 8,
+            section: "Unit 3 • Prepositions",
+            q: "The flower vase is ... the table. (di atas permukaan meja)",
+            options: ["in", "on", "behind", "beside"],
+            answer: 1, // B
+            explanation: "'On' artinya di atas (menempel pada permukaan). Jadi vas bunga di atas meja = on the table."
+          },
+          {
+            no: 9,
+            section: "Unit 3 • Prepositions",
+            q: "My sister keeps her toys ... the box. (di dalam kotak)",
+            options: ["in", "on", "near", "behind"],
+            answer: 0, // A
+            explanation: "'In' artinya di dalam. Jadi menyimpan mainan di dalam kotak = in the box."
+          },
+          {
+            no: 10,
+            section: "Unit 3 • Prepositions",
+            q: "The meaning of the preposition \"beside\" is ...",
+            options: ["di dalam", "di atas", "di belakang", "di samping"],
+            answer: 3, // D
+            explanation: "'Beside' artinya di samping atau di sebelah!"
+          },
+          {
+            no: 11,
+            section: "Unit 3 • Prepositions",
+            q: "The cat is hiding ... the sofa. I cannot see it from the front.",
+            options: ["on", "in", "behind", "near"],
+            answer: 2, // C
+            explanation: "Kucingnya sembunyi sampai nggak kelihatan dari depan (from the front), berarti dia sembunyi di belakang sofa = 'behind'."
+          },
+          {
+            no: 12,
+            section: "Unit 3 • Prepositions",
+            q: "The standing lamp is ... the sofa, just next to it.",
+            options: ["in", "beside", "behind", "on"],
+            answer: 1, // B
+            explanation: "'Next to' artinya tepat di sebelah/samping. Persamaan katanya adalah 'beside'!"
+          },
+          {
+            no: 13,
+            section: "Unit 3 • Prepositions",
+            q: "\"The television is NEAR the window.\" The capital word means ...",
+            options: ["di dekat", "di dalam", "di atas", "di belakang"],
+            answer: 0, // A
+            explanation: "'Near' artinya dekat atau di dekat. Jadi televisinya berada di dekat jendela."
+          },
+          {
+            no: 14,
+            section: "Unit 3 • Describing a Living Room",
+            passage: `<p class="italic">"My living room is clean. There is a clock on the wall. A big sofa is near the window. There is a cushion on the sofa."</p>`,
+            q: "Where is the big sofa?",
+            options: ["On the wall", "Behind the television", "In the box", "Near the window"],
+            answer: 3, // D
+            explanation: "Di kalimat ketiga jelas tertulis: 'A big sofa is near the window' (Sofa besar ada di dekat jendela)."
+          },
+          {
+            no: 15,
+            section: "Unit 3 • Polite Requests",
+            q: "The floor is very dusty. Mother says, \"Please ... the floor with a broom!\"",
+            options: ["mop", "dust", "sweep", "clean"],
+            answer: 2, // C
+            explanation: "Ada petunjuk 'with a broom' (dengan sapu). Menyapu lantai dalam bahasa Inggris adalah 'sweep the floor'!"
+          },
+          {
+            no: 16,
+            section: "Unit 3 • Polite Requests",
+            q: "After sweeping, the floor is still sticky because of spilled juice. We should ...",
+            options: ["dust the sofa", "mop the floor", "sweep the wall", "water the table"],
+            answer: 1, // B
+            explanation: "Lantainya lengket (sticky) karena jus tumpah, jadi harus dipel! Mengepel lantai = 'mop the floor'."
+          },
+          {
+            no: 17,
+            section: "Unit 3 • Polite Requests",
+            q: "The glass is dirty and we cannot see outside clearly. Please ...!",
+            options: ["clean the window", "sweep the floor", "mop the sofa", "dust the water"],
+            answer: 0, // A
+            explanation: "Kacanya kotor sampai nggak bisa lihat ke luar (see outside), berarti kita harus membersihkan jendela = 'clean the window'."
+          },
+          {
+            no: 18,
+            section: "Unit 3 • Polite Requests",
+            q: "Look at the sofa! There is a lot of dust on it. Could you ...?",
+            options: ["mop the floor", "clean the window", "sweep the carpet", "dust the sofa"],
+            answer: 3, // D
+            explanation: "Banyak debu (dust) di atas sofa, jadi kita membersihkan debunya dengan kemoceng = 'dust the sofa'."
+          },
+          {
+            no: 19,
+            section: "Unit 3 • Polite Requests",
+            passage: `<p><strong>Rani:</strong> "Can you help me clean the window, please?"<br/><strong>Budi:</strong> "..." <em>(Budi agrees to help)</em></p>`,
+            q: "Complete the dialogue above!",
+            options: [
+              "No, I don't like it.",
+              "Sure, I will do it.",
+              "Goodbye, Rani.",
+              "Thank you very much."
+            ],
+            answer: 1, // B
+            explanation: "Budi setuju membantu (agrees to help), jadi jawaban sopan yang tepat adalah 'Sure, I will do it' (Tentu, aku akan melakukannya)."
+          },
+          {
+            no: 20,
+            section: "Unit 3 • Polite Requests",
+            passage: `<p class="font-bold text-center tracking-wide">floor – the – please – mop – ,</p>`,
+            q: "Arrange these words into a polite request!",
+            options: [
+              "Mop the floor, please.",
+              "Please floor the mop.",
+              "The floor please mop.",
+              "Floor mop the, please."
+            ],
+            answer: 0, // A
+            explanation: "Susunan kalimat perintah sopan yang benar adalah: Kata kerja (Mop) + Objek (the floor) + koma + please = 'Mop the floor, please.'"
+          },
+
+          // UNIT 4 (21-40)
+          {
+            no: 21,
+            section: "Unit 4 • Describing a Garden",
+            q: "We use a ... to water the flowers in the garden.",
+            options: ["broom", "watering can", "mop", "duster"],
+            answer: 1, // B
+            explanation: "Untuk menyiram bunga (water the flowers), kita pakai penyiram tanaman alias 'watering can'!"
+          },
+          {
+            no: 22,
+            section: "Unit 4 • Describing a Garden",
+            q: "In the garden, there is a colorful ... flying around the roses.",
+            options: ["sofa", "clock", "butterfly", "bookshelf"],
+            answer: 2, // C
+            explanation: "Hewan warna-warni (colorful) yang terbang di sekitar bunga mawar adalah kupu-kupu, bahasa Inggrisnya 'butterfly'."
+          },
+          {
+            no: 23,
+            section: "Unit 4 • Describing a Garden",
+            q: "We can sit and relax on a wooden ... in the garden.",
+            options: ["bench", "shovel", "soil", "pot"],
+            answer: 0, // A
+            explanation: "Bangku taman dari kayu tempat duduk santai disebut 'bench'."
+          },
+          {
+            no: 24,
+            section: "Unit 4 • Describing a Garden",
+            q: "\"Tanah\" in English is ...",
+            options: ["seed", "leaf", "root", "soil"],
+            answer: 3, // D
+            explanation: "'Soil' artinya tanah! Kalau seed = biji, leaf = daun, root = akar."
+          },
+          {
+            no: 25,
+            section: "Unit 4 • Describing a Garden",
+            q: "To dig the soil in the garden, we use a ...",
+            options: ["watering can", "shovel", "bench", "vase"],
+            answer: 1, // B
+            explanation: "Untuk menggali tanah (dig the soil), kita memakai sekop atau 'shovel'."
+          },
+          {
+            no: 26,
+            section: "Unit 4 • Describing a Garden",
+            passage: SINTA_GARDEN_PASSAGE,
+            q: "What color are the sunflowers in Sinta's garden?",
+            options: ["Red", "Green", "Yellow", "Orange"],
+            answer: 2, // C
+            explanation: "Di bacaan tertulis 'yellow sunflowers'. Yellow artinya kuning!"
+          },
+          {
+            no: 27,
+            section: "Unit 4 • Describing a Garden",
+            passage: SINTA_GARDEN_PASSAGE,
+            q: "Where is Sinta's garden located?",
+            options: [
+              "Behind her house",
+              "Beside her school",
+              "In the living room",
+              "Near the kitchen"
+            ],
+            answer: 0, // A
+            explanation: "Di kalimat pertama tertulis: 'Sinta has a small garden behind her house' (di belakang rumahnya)."
+          },
+          {
+            no: 28,
+            section: "Unit 4 • Garden Nursery",
+            q: "A place where people grow and sell plants, flowers, and seeds is called a ...",
+            options: ["library", "garden nursery", "hospital", "bakery"],
+            answer: 1, // B
+            explanation: "Toko atau tempat pembibitan yang menjual tanaman, bunga, dan benih disebut 'garden nursery'."
+          },
+          {
+            no: 29,
+            section: "Unit 4 • Garden Nursery",
+            passage: `<p><strong>Buyer:</strong> "Excuse me, <strong>...</strong> I have two pots of roses, please?"<br/><strong>Seller:</strong> "Certainly! Here you are."</p>`,
+            q: "Complete the dialogue at the garden nursery!",
+            options: ["Do", "Are", "May", "Is"],
+            answer: 2, // C
+            explanation: "'May I have...?' artinya 'Bolehkah saya membeli/meminta...?' Ini cara paling sopan saat belanja!"
+          },
+          {
+            no: 30,
+            section: "Unit 4 • Garden Nursery",
+            passage: `<p><strong>Seller:</strong> "Good morning! How can I help you?"<br/><strong>Dina:</strong> "Good morning. <strong>...</strong> a pack of sunflower seeds, please."</p>`,
+            q: "Complete the dialogue above!",
+            options: [
+              "I would like to buy",
+              "I want to sweep",
+              "I am sleeping",
+              "I do not see"
+            ],
+            answer: 0, // A
+            explanation: "'I would like to buy...' artinya 'Saya ingin membeli...' yang cocok banget dipakai saat ditanya penjual."
+          },
+          {
+            no: 31,
+            section: "Unit 4 • Garden Nursery",
+            passage: `<p><strong>Seller:</strong> "Here is your watering can."<br/><strong>Raka:</strong> "..."</p>`,
+            q: "Complete the dialogue above!",
+            options: [
+              "You are welcome.",
+              "Good night.",
+              "Excuse me.",
+              "Thank you very much."
+            ],
+            answer: 3, // D
+            explanation: "Saat penjual menyerahkan barang yang kita beli, kita harus sopan mengucapkan terima kasih: 'Thank you very much.'"
+          },
+          {
+            no: 32,
+            section: "Unit 4 • Garden Nursery",
+            q: "If you want to ask the price of a flower pot at the garden nursery, you say ...",
+            options: [
+              "Where is the living room?",
+              "How much is this flower pot?",
+              "Can you mop the floor?",
+              "What time is it now?"
+            ],
+            answer: 1, // B
+            explanation: "Untuk menanyakan harga (price), kita selalu pakai kata tanya 'How much...?' (Berapa harganya?)."
+          },
+          {
+            no: 33,
+            section: "Unit 4 • Garden Nursery",
+            passage: `<p><strong>Lina:</strong> "Can I have some soil and a small pot, please?"<br/><strong>Shopkeeper:</strong> "<strong>...</strong>, here they are."</p>`,
+            q: "Complete the dialogue above!",
+            options: ["Of course", "Goodbye", "No, thank you", "Good afternoon"],
+            answer: 0, // A
+            explanation: "'Of course' artinya 'Tentu saja'. Cocok karena setelahnya penjaga toko menyerahkan barangnya ('here they are')."
+          },
+          {
+            no: 34,
+            section: "Unit 4 • Planting Sunflower Seeds",
+            passage: SUNFLOWER_PROCEDURE_PASSAGE,
+            q: "What is the title of the text above?",
+            options: [
+              "How to Clean the Living Room",
+              "How to Plant Sunflower Seeds",
+              "How to Buy a Flower Pot",
+              "How to Catch a Butterfly"
+            ],
+            answer: 1, // B
+            explanation: "Title artinya judul! Judul di bagian paling atas teks adalah 'How to Plant Sunflower Seeds'."
+          },
+          {
+            no: 35,
+            section: "Unit 4 • Planting Sunflower Seeds",
+            passage: SUNFLOWER_PROCEDURE_PASSAGE,
+            q: "Which material is NOT needed to plant sunflower seeds based on the text?",
+            options: ["Soil", "Water", "Broom", "Sunflower seeds"],
+            answer: 2, // C
+            explanation: "Cek bagian Materials! Ada seeds, pot, soil, shovel, water. Tidak ada 'broom' (sapu), karena sapu buat bersih-bersih rumah."
+          },
+          {
+            no: 36,
+            section: "Unit 4 • Planting Sunflower Seeds",
+            passage: SUNFLOWER_PROCEDURE_PASSAGE,
+            q: "What should we do first to plant sunflower seeds?",
+            options: [
+              "Water the soil",
+              "Put some soil into the pot",
+              "Put the pot in a sunny place",
+              "Cover the seeds with soil"
+            ],
+            answer: 1, // B
+            explanation: "Langkah 1 (First) tertulis: 'put some soil into the pot using a small shovel' (masukkan tanah ke dalam pot)."
+          },
+          {
+            no: 37,
+            section: "Unit 4 • Planting Sunflower Seeds",
+            passage: SUNFLOWER_PROCEDURE_PASSAGE,
+            q: "What do we do right after putting the sunflower seeds into the hole?",
+            options: [
+              "Make a hole in the soil",
+              "Put the pot in a dark room",
+              "Take the seeds out",
+              "Cover the seeds gently with soil"
+            ],
+            answer: 3, // D
+            explanation: "Setelah langkah 3 (memasukkan biji), langkah 4 adalah: 'Then, cover the seeds gently with soil' (tutup biji pelan-pelan dengan tanah)."
+          },
+          {
+            no: 38,
+            section: "Unit 4 • Planting Sunflower Seeds",
+            passage: SUNFLOWER_PROCEDURE_PASSAGE,
+            q: "Why should we put the pot in a sunny place?",
+            options: [
+              "So the seeds can grow well",
+              "So the pot becomes dirty",
+              "So the water disappears fast",
+              "So the flowers do not grow"
+            ],
+            answer: 0, // A
+            explanation: "Di langkah 6 tertulis: 'put the pot in a sunny place so the seeds can grow well' (agar bijinya bisa tumbuh dengan baik)."
+          },
+          {
+            no: 39,
+            section: "Unit 4 • Planting Sunflower Seeds",
+            q: "In a procedure text, the word \"Finally\" is used to show the ... step.",
+            options: ["first", "second", "last", "middle"],
+            answer: 2, // C
+            explanation: "'Finally' artinya 'Akhirnya'. Jadi kata ini selalu dipakai untuk menunjukkan langkah terakhir (last step)!"
+          },
+          {
+            no: 40,
+            section: "Unit 4 • Planting Sunflower Seeds",
+            passage: `<div class="text-sm sm:text-base space-y-0.5"><p>(1) Water the soil.</p><p>(2) Put soil into the pot.</p><p>(3) Put the sunflower seeds into the hole and cover them.</p><p>(4) Make a small hole in the soil.</p></div>`,
+            q: "Arrange the steps to plant sunflower seeds in the correct order!",
+            options: [
+              "(2) – (1) – (4) – (3)",
+              "(4) – (2) – (3) – (1)",
+              "(1) – (2) – (3) – (4)",
+              "(2) – (4) – (3) – (1)"
+            ],
+            answer: 3, // D
+            explanation: "Urutan menanam yang benar: (2) Masukkan tanah ke pot -> (4) Buat lubang kecil -> (3) Masukkan biji & tutup -> (1) Siram tanahnya!"
+          }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       SOUND ENGINE (TONE.JS) - Ceria & Ramah Anak
+       ========================================================================= */
+    let soundEnabled = true;
+    let synth = null;
+
+    function initAudio() {
+      if (!soundEnabled) return;
+      try {
+        if (Tone.context.state !== "running") {
+          Tone.start();
+        }
+        if (!synth) {
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: "triangle" },
+            envelope: { attack: 0.02, decay: 0.15, sustain: 0.1, release: 0.35 }
+          }).toDestination();
+          synth.volume.value = -8;
+        }
+      } catch (e) {
+        // Fallback aman jika browser memblokir audio
+      }
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      initAudio();
+      if (!synth) return;
+      try {
+        const now = Tone.now();
+        if (type === "correct") {
+          synth.triggerAttackRelease("C5", "16n", now);
+          synth.triggerAttackRelease("E5", "16n", now + 0.08);
+          synth.triggerAttackRelease("G5", "8n", now + 0.16);
+        } else if (type === "wrong") {
+          synth.triggerAttackRelease("E4", "16n", now);
+          synth.triggerAttackRelease("C4", "8n", now + 0.12);
+        } else if (type === "click") {
+          synth.triggerAttackRelease("A5", "32n", now);
+        } else if (type === "finish") {
+          synth.triggerAttackRelease(["C5", "E5", "G5"], "8n", now);
+          synth.triggerAttackRelease(["D5", "F5", "A5"], "8n", now + 0.16);
+          synth.triggerAttackRelease(["E5", "G5", "C6"], "4n", now + 0.34);
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       STATE MANAGEMENT
+       ========================================================================= */
+    const state = {
+      playerName: "",
+      subject: "bindo", // 'bindo' | 'bing'
+      mode: "timed",    // 'timed' | 'relaxed'
+      currentIndex: 0,
+      correctCount: 0,
+      wrongAnswers: [],
+      answeredCurrent: false,
+      totalSeconds: 30 * 60, // 30 menit untuk 40 soal
+      remainingSeconds: 30 * 60,
+      timerInterval: null
+    };
+
+    /* =========================================================================
+       DOM ELEMENTS
+       ========================================================================= */
+    const screenHome = document.getElementById("screen-home");
+    const screenQuiz = document.getElementById("screen-quiz");
+    const screenResult = document.getElementById("screen-result");
+
+    const inputName = document.getElementById("input-name");
+    const subjectBtns = document.querySelectorAll(".subject-btn");
+    const modeBtns = document.querySelectorAll(".mode-btn");
+    const btnStart = document.getElementById("btn-start");
+
+    const btnSound = document.getElementById("btn-sound");
+    const soundIcon = document.getElementById("sound-icon");
+    const soundLabel = document.getElementById("sound-label");
+
+    const quizSubjectLabel = document.getElementById("quiz-subject-label");
+    const quizPlayerName = document.getElementById("quiz-player-name");
+    const quizTimerBadge = document.getElementById("quiz-timer-badge");
+    const quizTimerText = document.getElementById("quiz-timer-text");
+    const quizCorrectCount = document.getElementById("quiz-correct-count");
+    const quizProgressText = document.getElementById("quiz-progress-text");
+    const quizProgressPercent = document.getElementById("quiz-progress-percent");
+    const quizProgressBar = document.getElementById("quiz-progress-bar");
+
+    const quizSectionBadge = document.getElementById("quiz-section-badge");
+    const quizNumberPill = document.getElementById("quiz-number-pill");
+    const quizPassageBox = document.getElementById("quiz-passage-box");
+    const quizQuestionText = document.getElementById("quiz-question-text");
+    const quizOptionsContainer = document.getElementById("quiz-options-container");
+
+    const quizExplanationBox = document.getElementById("quiz-explanation-box");
+    const explanationEmoji = document.getElementById("explanation-emoji");
+    const explanationStatus = document.getElementById("explanation-status");
+    const explanationText = document.getElementById("explanation-text");
+
+    const quizNextWrapper = document.getElementById("quiz-next-wrapper");
+    const btnNextQuestion = document.getElementById("btn-next-question");
+    const btnNextLabel = document.getElementById("btn-next-label");
+
+    const btnExitQuiz = document.getElementById("btn-exit-quiz");
+    const confirmModal = document.getElementById("confirm-modal");
+    const btnCancelExit = document.getElementById("btn-cancel-exit");
+    const btnConfirmExit = document.getElementById("btn-confirm-exit");
+
+    const resultEmoji = document.getElementById("result-emoji");
+    const resultSubjectTag = document.getElementById("result-subject-tag");
+    const resultPlayerName = document.getElementById("result-player-name");
+    const resultScoreValue = document.getElementById("result-score-value");
+    const resultTierTitle = document.getElementById("result-tier-title");
+    const resultMotivationText = document.getElementById("result-motivation-text");
+    const resultCorrect = document.getElementById("result-correct");
+    const resultWrong = document.getElementById("result-wrong");
+    const resultTime = document.getElementById("result-time");
+
+    const btnRetry = document.getElementById("btn-retry");
+    const btnBackHome = document.getElementById("btn-back-home");
+    const btnToggleReview = document.getElementById("btn-toggle-review");
+    const reviewWrongCount = document.getElementById("review-wrong-count");
+    const reviewContainer = document.getElementById("review-container");
+
+    const toastBox = document.getElementById("toast-box");
+    const toastIcon = document.getElementById("toast-icon");
+    const toastMsg = document.getElementById("toast-msg");
+
+    /* =========================================================================
+       HELPER FUNCTIONS (TOAST, TIMER, MOTIVATION, CONFETTI)
+       ========================================================================= */
+    let toastTimeout = null;
+    function showToast(message, icon = "✨") {
+      toastIcon.textContent = icon;
+      toastMsg.textContent = message;
+      toastBox.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBox.classList.add("hidden");
+      }, 2800);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    // Kata-kata motivasi Gen Z plenger, longor, friendly, tapi tetap sopan untuk anak SD!
+    function getGenZMotivation(score, name) {
+      if (score === 100) {
+        return {
+          emoji: "👑",
+          title: "ANJAYYY SLEBEW! SKOR 100 NO DEBAT! 💅✨",
+          text: `Wehh ${name}, otak kamu lagi mode Gacor 5G apa gimana sih?! Bener semua tanpa sisa, guru aja bisa ikutan salting liat nilai ini. Menyala abangkuh, pertahankan terus ya suhu! 🔥🦄`
+        };
+      } else if (score >= 85) {
+        return {
+          emoji: "🚀",
+          title: "WADIDAW, GOKIL PARAH BESTIE! ✨💖",
+          text: `Dikit lagi tembus 100 nih ${name}, tapi segini aja udah kece badai! Beneran deh, kamu tuh keren banget. Tetap membumi ya, jangan lupa minum air putih biar otak makin cling! 🧋🌈`
+        };
+      } else if (score >= 70) {
+        return {
+          emoji: "😎",
+          title: "CAKEP BET DAH! VIBES-NYA MENYALA! 🌈✌️",
+          text: `Mantap jiwa ${name}! Udah aman sentosa dengan gaya santuy. Salah dikit mah biasa, yang penting mental juara tetap on fire. Gas tipis-tipis lagi yuk biar makin pro! 🔥✨`
+        };
+      } else if (score >= 50) {
+        return {
+          emoji: "😌",
+          title: "SANTUY DULU NGGAK SIH? LOADING 60% NIH! 🦄",
+          text: `Hehe nggak papa banget ${name}! Nilai segini tuh tanda otak baru mulai pemanasan. Orang jenius juga pernah bengong pas baca soal kok. Yuk gas coba lagi, abis ini pasti langsung naik level! 💪💖`
+        };
+      } else if (score >= 25) {
+        return {
+          emoji: "🍡",
+          title: "EITS, TADI MIKIRIN JAJANAN KANTIN YA? 😆✨",
+          text: `Ketahuan nih ${name}, ngerjainnya sambil ngayal es krim ya? Wkwk santai aja bestie! Salah itu artinya kamu lagi download ilmu baru. Baca penjelasannya pelan-pelan, abis ini kita balas dendam dapet nilai gede! 🔥🚀`
+        };
+      } else {
+        return {
+          emoji: "🛸",
+          title: "WKWK JURUS CAP CIP CUP DETECTED! 😂💖",
+          text: `Halo ${name} si paling santuy! Tenang bestie, nggak usah panik apalagi sedih. Semua jagoan dimulai dari latihan kok! Yuk ulangi pake Mode Santai biar bisa baca pelan-pelan, kamu pasti bisa banget! 🌟🦄`
+        };
+      }
+    }
+
+    // Simple Holographic Confetti Animation
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const ctx = confettiCanvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 75) {
+      const colors = ["#f472b6", "#c084fc", "#a855f7", "#67e8f9", "#fbcfe8", "#fde047"];
+      confettiPieces = [];
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 200,
+          w: 7 + Math.random() * 7,
+          h: 10 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 10
+        });
+      }
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      let active = 0;
+      for (const p of confettiPieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        if (p.y < confettiCanvas.height + 30) {
+          active++;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+      }
+      if (active > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    /* =========================================================================
+       QUIZ FLOW LOGIC
+       ========================================================================= */
+    function switchScreen(target) {
+      screenHome.classList.add("hidden");
+      screenQuiz.classList.add("hidden");
+      screenResult.classList.add("hidden");
+      target.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.remainingSeconds = state.totalSeconds;
+      quizTimerText.textContent = formatTime(state.remainingSeconds);
+      quizTimerBadge.className = "px-3.5 py-1.5 rounded-xl bg-white/90 border border-pink-200 font-display font-bold text-sm text-pink-600 flex items-center gap-1.5 shadow-sm";
+
+      state.timerInterval = setInterval(() => {
+        state.remainingSeconds--;
+        quizTimerText.textContent = formatTime(Math.max(0, state.remainingSeconds));
+
+        if (state.remainingSeconds <= 60) {
+          quizTimerBadge.classList.add("animate-pulse", "bg-rose-50", "text-rose-600", "border-rose-300");
+        }
+
+        if (state.remainingSeconds <= 0) {
+          stopTimer();
+          showToast("Waktu habis! Yuk lihat skor akhirmu!", "⏰");
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function startQuiz() {
+      const nameVal = inputName.value.trim();
+      if (!nameVal) {
+        showToast("Isi namamu dulu dong bestie biar makin akrab! ✨", "🦄");
+        inputName.focus();
+        return;
+      }
+
+      playSound("click");
+      state.playerName = nameVal;
+      state.currentIndex = 0;
+      state.correctCount = 0;
+      state.wrongAnswers = [];
+      state.answeredCurrent = false;
+
+      const subjectObj = QUIZ_DATA[state.subject];
+      quizSubjectLabel.textContent = `${subjectObj.icon} ${subjectObj.title}`;
+      quizPlayerName.textContent = `Semangat, ${state.playerName}!`;
+      quizCorrectCount.textContent = "0";
+
+      if (state.mode === "timed") {
+        quizTimerBadge.innerHTML = `<span>⏱️</span><span id="quiz-timer-text">30:00</span>`;
+        // Re-bind text element
+        const newTimerText = document.getElementById("quiz-timer-text");
+        startTimerWithEl(newTimerText);
+      } else {
+        stopTimer();
+        quizTimerBadge.className = "px-3.5 py-1.5 rounded-xl bg-cyan-50 border border-cyan-200 font-display font-bold text-sm text-purple-700 flex items-center gap-1.5 shadow-sm";
+        quizTimerBadge.innerHTML = `<span>☁️</span><span>Mode Santai</span>`;
+      }
+
+      switchScreen(screenQuiz);
+      renderQuestion();
+    }
+
+    function startTimerWithEl(timerTextEl) {
+      stopTimer();
+      state.remainingSeconds = state.totalSeconds;
+      timerTextEl.textContent = formatTime(state.remainingSeconds);
+      quizTimerBadge.className = "px-3.5 py-1.5 rounded-xl bg-white/90 border border-pink-200 font-display font-bold text-sm text-pink-600 flex items-center gap-1.5 shadow-sm";
+
+      state.timerInterval = setInterval(() => {
+        state.remainingSeconds--;
+        timerTextEl.textContent = formatTime(Math.max(0, state.remainingSeconds));
+        if (state.remainingSeconds <= 60) {
+          quizTimerBadge.classList.add("animate-pulse", "bg-rose-50", "text-rose-600", "border-rose-300");
+        }
+        if (state.remainingSeconds <= 0) {
+          stopTimer();
+          showToast("Waktu habis! Yuk lihat skor akhirmu!", "⏰");
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const questions = QUIZ_DATA[state.subject].questions;
+      const qObj = questions[state.currentIndex];
+      const total = questions.length;
+
+      state.answeredCurrent = false;
+
+      // Update Progress
+      const percent = Math.round(((state.currentIndex + 1) / total) * 100);
+      quizProgressText.textContent = `Soal ${state.currentIndex + 1} dari ${total}`;
+      quizProgressPercent.textContent = `${percent}%`;
+      quizProgressBar.style.width = `${percent}%`;
+
+      // Section & Number
+      quizSectionBadge.textContent = qObj.section;
+      quizNumberPill.textContent = `No. ${qObj.no}`;
+
+      // Passage
+      if (qObj.passage) {
+        quizPassageBox.innerHTML = qObj.passage;
+        quizPassageBox.classList.remove("hidden");
+      } else {
+        quizPassageBox.classList.add("hidden");
+        quizPassageBox.innerHTML = "";
+      }
+
+      // Question text
+      quizQuestionText.textContent = qObj.q;
+
+      // Reset Explanation & Next Button
+      quizExplanationBox.classList.add("hidden");
+      quizNextWrapper.classList.add("hidden");
+
+      // Render Options
+      const letters = ["A", "B", "C", "D"];
+      quizOptionsContainer.innerHTML = "";
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn w-full p-3.5 sm:p-4 rounded-2xl text-left flex items-center gap-3.5 font-bold text-purple-950 text-sm sm:text-base";
+        btn.innerHTML = `
+          <span class="opt-letter w-9 h-9 rounded-xl bg-gradient-to-br from-pink-100 to-purple-100 text-purple-700 font-display font-bold flex items-center justify-center shrink-0 border border-purple-200/80">
+            ${letters[idx]}
+          </span>
+          <span class="flex-1 leading-snug">${optText}</span>
+          <span class="opt-status text-lg shrink-0"></span>
+        `;
+        btn.addEventListener("click", () => handleAnswer(idx));
+        quizOptionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIndex) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const questions = QUIZ_DATA[state.subject].questions;
+      const qObj = questions[state.currentIndex];
+      const buttons = quizOptionsContainer.querySelectorAll("button");
+      const letters = ["A", "B", "C", "D"];
+
+      const isCorrect = selectedIndex === qObj.answer;
+
+      // Lock all buttons & highlight green/red
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const statusSpan = btn.querySelector(".opt-status");
+        const letterSpan = btn.querySelector(".opt-letter");
+
+        if (idx === qObj.answer) {
+          btn.classList.add("option-correct");
+          letterSpan.className = "opt-letter w-9 h-9 rounded-xl bg-emerald-500 text-white font-display font-bold flex items-center justify-center shrink-0";
+          statusSpan.textContent = "✅";
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add("option-wrong");
+          letterSpan.className = "opt-letter w-9 h-9 rounded-xl bg-rose-500 text-white font-display font-bold flex items-center justify-center shrink-0";
+          statusSpan.textContent = "❌";
+        } else {
+          btn.classList.add("option-dimmed");
+        }
+      });
+
+      if (isCorrect) {
+        state.correctCount++;
+        quizCorrectCount.textContent = state.correctCount;
+        playSound("correct");
+
+        quizExplanationBox.className = "mt-5 p-4 sm:p-5 rounded-2xl border-2 bg-emerald-50/90 border-emerald-300 text-emerald-950 animate-fade-up";
+        explanationEmoji.textContent = "🎉";
+        explanationStatus.textContent = "Keren! Jawabanmu Benar!";
+        explanationStatus.className = "font-display font-bold text-base sm:text-lg text-emerald-700 mb-1";
+      } else {
+        playSound("wrong");
+        state.wrongAnswers.push({
+          no: qObj.no,
+          q: qObj.q,
+          yourAnswer: `${letters[selectedIndex]}. ${qObj.options[selectedIndex]}`,
+          correctAnswer: `${letters[qObj.answer]}. ${qObj.options[qObj.answer]}`,
+          explanation: qObj.explanation
+        });
+
+        quizExplanationBox.className = "mt-5 p-4 sm:p-5 rounded-2xl border-2 bg-rose-50/95 border-rose-300 text-rose-950 animate-fade-up";
+        explanationEmoji.textContent = "💡";
+        explanationStatus.textContent = `Oops! Jawaban yang benar adalah ${letters[qObj.answer]}`;
+        explanationStatus.className = "font-display font-bold text-base sm:text-lg text-rose-700 mb-1";
+      }
+
+      explanationText.textContent = qObj.explanation;
+      quizExplanationBox.classList.remove("hidden");
+
+      // Show Next Button
+      const isLast = state.currentIndex === questions.length - 1;
+      btnNextLabel.textContent = isLast ? "Lihat Skor Akhir 🏆" : "Soal Selanjutnya";
+      quizNextWrapper.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      playSound("click");
+      const questions = QUIZ_DATA[state.subject].questions;
+      if (state.currentIndex < questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      playSound("finish");
+
+      const questions = QUIZ_DATA[state.subject].questions;
+      const total = questions.length;
+      const score = Math.round((state.correctCount / total) * 100);
+      const wrongCount = total - state.correctCount;
+
+      const subjectObj = QUIZ_DATA[state.subject];
+      const modeText = state.mode === "timed" ? "Mode Diwaktuin" : "Mode Santai";
+
+      resultSubjectTag.textContent = `${subjectObj.icon} ${subjectObj.title} • ${modeText}`;
+      resultPlayerName.textContent = state.playerName;
+      resultScoreValue.textContent = score;
+      resultCorrect.textContent = state.correctCount;
+      resultWrong.textContent = wrongCount;
+
+      if (state.mode === "timed") {
+        const usedSec = state.totalSeconds - state.remainingSeconds;
+        resultTime.textContent = formatTime(usedSec);
+      } else {
+        resultTime.textContent = "Santai";
+      }
+
+      // Motivation text
+      const motiv = getGenZMotivation(score, state.playerName);
+      resultEmoji.textContent = motiv.emoji;
+      resultTierTitle.textContent = motiv.title;
+      resultMotivationText.textContent = motiv.text;
+
+      // Review Wrong Answers Setup
+      reviewContainer.classList.add("hidden");
+      reviewContainer.innerHTML = "";
+      if (state.wrongAnswers.length > 0) {
+        btnToggleReview.classList.remove("hidden");
+        reviewWrongCount.textContent = state.wrongAnswers.length;
+        state.wrongAnswers.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "holo-card rounded-2xl p-4 sm:p-5 text-left space-y-2";
+          card.innerHTML = `
+            <div class="text-xs font-extrabold text-pink-600">Soal No. ${item.no}</div>
+            <div class="font-bold text-purple-950 text-sm sm:text-base">${item.q}</div>
+            <div class="text-xs sm:text-sm font-bold text-rose-600 bg-rose-50 px-3 py-1.5 rounded-xl border border-rose-200">
+              ❌ Jawabanmu: ${item.yourAnswer}
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
+              ✅ Jawaban Benar: ${item.correctAnswer}
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-purple-800 bg-white/80 px-3 py-2 rounded-xl border border-purple-100">
+              💡 ${item.explanation}
+            </div>
+          `;
+          reviewContainer.appendChild(card);
+        });
+      } else {
+        btnToggleReview.classList.add("hidden");
+      }
+
+      switchScreen(screenResult);
+
+      if (score >= 70) {
+        launchConfetti(90);
+      }
+    }
+
+    /* =========================================================================
+       EVENT LISTENERS
+       ========================================================================= */
+    subjectBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playSound("click");
+        subjectBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.subject = btn.dataset.subject;
+      });
+    });
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playSound("click");
+        modeBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.mode = btn.dataset.mode;
+      });
+    });
+
+    btnStart.addEventListener("click", startQuiz);
+
+    inputName.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") startQuiz();
+    });
+
+    btnNextQuestion.addEventListener("click", nextQuestion);
+
+    // Sound Toggle
+    btnSound.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundIcon.textContent = soundEnabled ? "🔊" : "🔇";
+      soundLabel.textContent = soundEnabled ? "Suara ON" : "Suara OFF";
+      if (soundEnabled) playSound("click");
+    });
+
+    // Exit Confirmation Modal
+    btnExitQuiz.addEventListener("click", () => {
+      playSound("click");
+      confirmModal.classList.remove("hidden");
+      confirmModal.classList.add("flex");
+    });
+
+    btnCancelExit.addEventListener("click", () => {
+      playSound("click");
+      confirmModal.classList.add("hidden");
+      confirmModal.classList.remove("flex");
+    });
+
+    btnConfirmExit.addEventListener("click", () => {
+      playSound("click");
+      stopTimer();
+      confirmModal.classList.add("hidden");
+      confirmModal.classList.remove("flex");
+      switchScreen(screenHome);
+    });
+
+    // Result Screen Actions
+    btnRetry.addEventListener("click", () => {
+      startQuiz();
+    });
+
+    btnBackHome.addEventListener("click", () => {
+      playSound("click");
+      switchScreen(screenHome);
+    });
+
+    btnToggleReview.addEventListener("click", () => {
+      playSound("click");
+      reviewContainer.classList.toggle("hidden");
+    });
+  </script>
+</body>
+</html>
